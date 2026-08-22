@@ -111,3 +111,4 @@ const mockAPI = {
 if (typeof module !== 'undefined' && module.exports) {
     module.exports = mockAPI;
 }
+window.mockAPI = mockAPI;
