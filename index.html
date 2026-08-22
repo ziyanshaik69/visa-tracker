@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🛂 Visa Status Predictor</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🛂 Visa Status Predictor</h1>
+                <p>Predict your visa application outcome instantly</p>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="tabs">
+            <button class="tab-button active" data-tab="predictor">
+                📋 Prediction Form
+            </button>
+            <button class="tab-button" data-tab="history">
+                📊 History & Statistics
+            </button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="content">
+            <!-- Prediction Form Tab -->
+            <div id="predictor" class="tab-content active">
+                <div class="form-layout">
+                    <div class="form-section">
+                        <h2>Visa Status Predictor</h2>
+                        <p class="subtitle">Enter your information to predict visa approval status</p>
+
+                        <div id="formError" class="alert alert-error" style="display:none;"></div>
+
+                        <form id="predictionForm">
+                            <!-- Personal Information -->
+                            <fieldset>
+                                <legend>Personal Information</legend>
+                                
+                                <div class="form-group">
+                                    <label for="applicant_name">Full Name *</label>
+                                    <input type="text" id="applicant_name" name="applicant_name" 
+                                           placeholder="Enter your full name" required>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="age">Age *</label>
+                                        <input type="number" id="age" name="age" 
+                                               placeholder="25" min="18" max="100" required>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="nationality">Nationality</label>
+                                        <select id="nationality" name="nationality">
+                                            <option>USA</option>
+                                            <option>UK</option>
+                                            <option>Canada</option>
+                                            <option>India</option>
+                                            <option>China</option>
+                                            <option>Mexico</option>
+                                            <option>Brazil</option>
+                                            <option>Germany</option>
+                                            <option>France</option>
+                                            <option>Other</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="education_level">Education Level</label>
+                                        <select id="education_level" name="education_level">
+                                            <option>High School</option>
+                                            <option selected>Bachelor</option>
+                                            <option>Master</option>
+                                            <option>PhD</option>
+                                            <option>Other</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="employment_status">Employment Status</label>
+                                        <select id="employment_status" name="employment_status">
+                                            <option selected>Employed</option>
+                                            <option>Self-employed</option>
+                                            <option>Student</option>
+                                            <option>Unemployed</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </fieldset>
+
+                            <!-- Financial Information -->
+                            <fieldset>
+                                <legend>Financial Information</legend>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="income">Annual Income (USD) *</label>
+                                        <input type="number" id="income" name="income" 
+                                               placeholder="40000" min="0" required>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="assets">Assets (USD)</label>
+                                        <input type="number" id="assets" name="assets" 
+                                               placeholder="5000" min="0">
+                                    </div>
+                                </div>
+                            </fieldset>
+
+                            <!-- Travel and Documents -->
+                            <fieldset>
+                                <legend>Travel & Documents</legend>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="previous_visits">Previous Visits</label>
+                                        <input type="number" id="previous_visits" name="previous_visits" 
+                                               placeholder="0" min="0">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="days_in_country">Days in Country</label>
+                                        <input type="number" id="days_in_country" name="days_in_country" 
+                                               placeholder="0" min="0">
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="document_completeness">
+                                        Document Completeness (%): <span id="docValue">80</span>%
+                                    </label>
+                                    <input type="range" id="document_completeness" name="document_completeness" 
+                                           value="80" min="0" max="100" step="5">
+                                </div>
+                            </fieldset>
+
+                            <!-- Form Actions -->
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary" id="submitBtn">
+                                    Get Prediction
+                                </button>
+                                <button type="reset" class="btn btn-secondary" id="resetBtn">
+                                    Reset Form
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Result Section -->
+                    <div class="result-section" id="resultSection" style="display:none;">
+                        <h3>Prediction Result</h3>
+                        <div class="result-status">
+                            <span class="status-badge" id="statusBadge">Loading...</span>
+                            <span class="confidence" id="confidenceText"></span>
+                        </div>
+                        <p class="result-message" id="resultMessage"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- History Tab -->
+            <div id="history" class="tab-content">
+                <!-- Statistics -->
+                <div class="statistics-section" id="statsSection" style="display:none;">
+                    <h3>Overall Statistics</h3>
+                    <div class="stats-grid" id="statsGrid">
+                        <div class="stat-card">
+                            <div class="stat-number" id="totalPreds">0</div>
+                            <div class="stat-label">Total Predictions</div>
+                        </div>
+                        <div class="stat-card approved">
+                            <div class="stat-number" id="approvedCount">0</div>
+                            <div class="stat-label">Approved</div>
+                        </div>
+                        <div class="stat-card rejected">
+                            <div class="stat-number" id="rejectedCount">0</div>
+                            <div class="stat-label">Rejected</div>
+                        </div>
+                        <div class="stat-card pending">
+                            <div class="stat-number" id="pendingCount">0</div>
+                            <div class="stat-label">Pending</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="approvalRate">0</div>
+                            <div class="stat-label">Approval Rate</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- History Table -->
+                <div class="history-section">
+                    <div class="history-header">
+                        <h3>Prediction History</h3>
+                        <button class="btn btn-refresh" id="refreshBtn">🔄 Refresh</button>
+                    </div>
+
+                    <div id="historyError" class="alert alert-error" style="display:none;"></div>
+
+                    <div id="emptyState" class="empty-state" style="display:none;">
+                        <p>No predictions yet. Submit a form to see results here.</p>
+                    </div>
+
+                    <div class="predictions-table" id="tableContainer">
+                        <table id="predictionsTable" style="display:none;">
+                            <thead>
+                                <tr>
+                                    <th>Applicant Name</th>
+                                    <th>Status</th>
+                                    <th>Confidence</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tableBody">
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div id="loadingState" class="loading">Loading predictions...</div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Visa Status Predictor © 2024 | Disclaimer: This is a predictive tool for informational purposes only.</p>
+        </footer>
+    </div>
+
+    <script src="mock-api.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

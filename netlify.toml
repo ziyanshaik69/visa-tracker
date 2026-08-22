@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "build": {
+    "commands": [
+      "echo 'Static site - no build needed'"
+    ],
+    "publish": "."
+  },
+  "redirects": [
+    {
+      "from": "/api/*",
+      "to": "https://your-backend-url.com/api/:splat",
+      "status": 200
+    }
+  ]
+}
