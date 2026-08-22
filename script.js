@@ -6,7 +6,7 @@ const API_BASE_URL = window.location.hostname === 'localhost'
     : 'https://your-backend-url.railway.app/api'; // UPDATE THIS with your backend URL
 
 // Flag to track if using mock API
-let useMockAPI = false;
+let useMockAPI = true;  
 
 // DOM Elements
 const predictionForm = document.getElementById('predictionForm');
